@@ -1,0 +1,15 @@
+# Validation record
+
+Measured locally on 6 December 2026 with CPython 3.12.16 on Windows.
+
+* `pytest -q`: 35 tests passed.
+* `ruff check .`: passed.
+* `python -m chainguard.evaluation`: 10 / 10 synthetic cases passed across five categories.
+* `chainguard --network ethereum`: emitted the checked-in `examples/mock-report.json`.
+* Provider HTTP contracts and all four network mappings were tested with mocked HTTP responses.
+
+The synthetic 100% pass rate describes a tiny hand-authored regression suite, not detection accuracy, real-world security performance, or Claude/GPT jailbreak resistance. No 70–92% comparison is claimed.
+
+Live paid provider calls and real blockchain RPC endpoints were not exercised: no project API credentials or RPC endpoints were supplied. CI runs the offline checks on Python 3.11–3.13; its authoritative status is visible in the repository's Actions tab.
+
+One third-party deprecation warning is emitted by Starlette's TestClient when used with the locked AnyIO version. It does not affect test outcomes.

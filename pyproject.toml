@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chainguard-ai"
+version = "0.1.0"
+description = "Independent, defensive multi-agent EVM security research portfolio"
+requires-python = ">=3.11"
+dependencies = ["fastapi==0.115.12", "httpx==0.28.1", "uvicorn==0.34.2", "pydantic==2.11.4"]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5", "pytest-asyncio==0.26.0", "ruff==0.11.10"]
+
+[project.scripts]
+chainguard = "chainguard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chainguard*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110

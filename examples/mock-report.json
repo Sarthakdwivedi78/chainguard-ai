@@ -1,0 +1,70 @@
+{
+  "network": "ethereum",
+  "address": "0x1111111111111111111111111111111111111111",
+  "mode": "mock",
+  "provider": "mock",
+  "block": "0x1234",
+  "findings": [
+    {
+      "id": "delegatecall",
+      "title": "DELEGATECALL review signal",
+      "severity": "medium",
+      "evidence": "Opcode 0xf4 at byte offset 4; reachability unproven",
+      "remediation": "Review proxy implementation, storage layout and upgrade authorization.",
+      "confidence": "signal"
+    },
+    {
+      "id": "selfdestruct",
+      "title": "SELFDESTRUCT review signal",
+      "severity": "low",
+      "evidence": "Opcode 0xff at byte offset 7; reachability unproven",
+      "remediation": "Review lifecycle assumptions against this chain's fork rules, including EIP-6780.",
+      "confidence": "signal"
+    }
+  ],
+  "risk_score": 40,
+  "retrieved_context": [
+    {
+      "id": "delegatecall",
+      "text": "DELEGATECALL proxy upgrade implementation storage authorization review. Verify implementation allowlists and upgrade access controls.",
+      "score": 0.2778
+    },
+    {
+      "id": "selfdestruct",
+      "text": "SELFDESTRUCT behavior depends on chain fork rules including EIP-6780. Review lifecycle assumptions; opcode presence does not prove exploitability.",
+      "score": 0.2572
+    },
+    {
+      "id": "scope",
+      "text": "Bytecode signals require verified source code, access-control review and human validation. A low score does not establish safety.",
+      "score": 0.2268
+    }
+  ],
+  "agent_trace": [
+    {
+      "agent": "collector",
+      "source": "synthetic fixture",
+      "block": "0x1234"
+    },
+    {
+      "agent": "analyst",
+      "candidates": 2
+    },
+    {
+      "agent": "critic",
+      "accepted": 2
+    },
+    {
+      "agent": "remediator",
+      "provider": "mock"
+    }
+  ],
+  "advisory": "Offline advisory: validate bytecode signals against verified source and deployment controls.",
+  "limitations": [
+    "Independent recreation; not affiliated with Nethermind.",
+    "Opcode presence is not proof of a vulnerability; reachability and metadata are not resolved.",
+    "Score is a review-priority heuristic, not probability of exploitation or a safety rating.",
+    "No verified source, storage, transaction simulation or complete contract audit.",
+    "LLM advice is untrusted prose and cannot modify findings, scores, memory or execute tools."
+  ]
+}
