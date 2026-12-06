@@ -2,7 +2,7 @@
 
 Measured locally on 6 December 2026 with CPython 3.12.16 on Windows.
 
-* `pytest -q`: 35 tests passed.
+* `pytest -q`: 37 tests passed, including Streamlit report generation, invalid address handling, synthetic evaluation and enforced mock mode.
 * `ruff check .`: passed.
 * `python -m chainguard.evaluation`: 10 / 10 synthetic cases passed across five categories.
 * `chainguard --network ethereum`: emitted the checked-in `examples/mock-report.json`.

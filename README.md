@@ -7,6 +7,24 @@ ChainGuard collects a read-only contract snapshot, identifies bytecode review si
 
 ## Quick start
 
+### Streamlit dashboard
+
+```sh
+python -m pip install -e '.[dev]'
+streamlit run streamlit_app.py
+```
+
+The public dashboard is a credential-free **synthetic demo** with findings, agent traces,
+retrieved context, JSON downloads and an executable regression evaluation. It deliberately
+uses mock chain data and mock advice even when live-mode environment variables are present.
+Live RPC and paid provider configuration remain available through the REST API described below.
+
+For Streamlit Community Cloud, select repository `Sarthakdwivedi78/chainguard-ai`, branch
+`main`, main file `streamlit_app.py`, and Python 3.12. No cloud secrets are required.
+The committed `uv.lock` pins dependencies; `requirements.txt` supplies a fallback install.
+
+### CLI and REST API
+
 Requires Python 3.11–3.13. From this repository:
 
 ```sh

@@ -1,0 +1,2 @@
+# Community Cloud fallback; uv.lock is the full reproducible dependency lock.
+-e .

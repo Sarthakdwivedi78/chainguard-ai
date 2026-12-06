@@ -11,3 +11,4 @@ build/
 dist/
 reports/
 *.sqlite*
+.streamlit/secrets.toml
