@@ -1,6 +1,8 @@
 # ChainGuard AI
 ### Multi-Agent Blockchain Security Intelligence System
 
+**[Open the live Streamlit demo](https://chainguard-ai-sarthak.streamlit.app/)**
+
 An **independent portfolio recreation**, built from scratch for reproducible defensive EVM research. **Not official Nethermind code, not affiliated with Nethermind, and not evidence of employment or internship work.**
 
 ChainGuard collects a read-only contract snapshot, identifies bytecode review signals, checks supporting evidence, retrieves curated vector memory and produces remediation advice. It runs entirely offline by default. No wallets, signing, transaction submission, exploitation or private keys are used.
